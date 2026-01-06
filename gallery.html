@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#221016">
+    <title>Our Gallery</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,1,0" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: { primary: '#ee2b6c', background: '#221016', surface: '#331922', highlight: '#48232f' },
+                    fontFamily: { sans: ['Plus Jakarta Sans', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-white font-sans min-h-screen pb-24 selection:bg-primary selection:text-white">
+
+    <div class="fixed top-0 w-full z-50 bg-background/90 backdrop-blur-md border-b border-white/5 px-4 py-4 flex items-center gap-4">
+        <a href="home.html" class="w-10 h-10 rounded-full bg-surface flex items-center justify-center text-white/80 hover:text-white hover:bg-highlight transition-colors">
+            <span class="material-symbols-rounded">arrow_back</span>
+        </a>
+        <h1 class="text-lg font-bold">Photo Gallery</h1>
+    </div>
+
+    <div class="h-20"></div>
+
+    <main id="gallery-container" class="px-4 columns-2 gap-4 space-y-4 pb-24">
+        </main>
+
+    <nav class="fixed bottom-0 w-full bg-surface/90 backdrop-blur-lg border-t border-white/5 pb-safe z-50">
+        <div class="flex justify-around items-center h-16">
+            <a href="home.html" class="flex flex-col items-center gap-1 text-white/40 hover:text-white transition-colors">
+                <span class="material-symbols-rounded">home</span>
+                <span class="text-[10px] font-medium">Home</span>
+            </a>
+            <a href="#" class="flex flex-col items-center gap-1 text-primary">
+                <span class="material-symbols-rounded">photo_library</span>
+                <span class="text-[10px] font-medium">Gallery</span>
+            </a>
+            <a href="profile.html" class="flex flex-col items-center gap-1 text-white/40 hover:text-white transition-colors">
+                <span class="material-symbols-rounded">person</span>
+                <span class="text-[10px] font-medium">Profile</span>
+            </a>
+        </div>
+    </nav>
+
+    <script src="js/data.js"></script>
+    <script>
+        const container = document.getElementById('gallery-container');
+        const sortedMemories = memories.sort((a, b) => new Date(a.date) - new Date(b.date));
+        // Loop semua data memories
+        sortedMemories.forEach((item, index) => {
+            // Kita acak tinggi gambar biar terlihat estetik (Masonry style)
+            // Gambar urutan genap dibuat sedikit lebih tinggi (class h-64), ganjil h-auto
+            const heightClass = index % 2 === 0 ? 'h-64' : 'h-48';
+
+            const html = `
+                <div class="break-inside-avoid rounded-xl overflow-hidden shadow-lg border border-white/5 group relative mb-4">
+                    <img src="${item.image}" alt="${item.title}" class="w-full ${heightClass} object-cover transform transition duration-500 group-hover:scale-110">
+                    
+                    <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center text-center p-2">
+                        <p class="text-xs font-bold text-white">${item.title}</p>
+                        <p class="text-[10px] text-white/60">${item.date}</p>
+                    </div>
+                </div>
+            `;
+            container.innerHTML += html;
+        });
+
+        // Kartu terakhir "More Soon"
+        container.innerHTML += `
+            <div class="break-inside-avoid rounded-xl overflow-hidden shadow-lg border border-white/5 bg-surface p-4 text-center flex flex-col items-center justify-center aspect-square mb-4">
+                <span class="material-symbols-rounded text-primary text-4xl mb-2 animate-pulse">favorite</span>
+                <p class="text-xs text-white/60">More memories soon...</p>
+            </div>
+        `;
+    </script>
+</body>
+</html>

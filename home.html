@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#221016">
+    <title>Our World</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,1,0" rel="stylesheet" />
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#ee2b6c',
+                        background: '#221016',
+                        surface: '#331922',
+                        highlight: '#48232f',
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                },
+            },
+        }
+    </script>
+    <style>
+        /* Hide scrollbar for clean look */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-background text-white font-sans min-h-screen pb-24 selection:bg-primary selection:text-white">
+
+    <header class="fixed top-0 w-full z-50 bg-background/80 backdrop-blur-md border-b border-white/5 px-6 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary">
+                <img src="assets/images/profile.jpg" alt="Profile" class="w-full h-full object-cover">
+            </div>
+            <div>
+                <p class="text-xs text-white/60 font-medium" id="greeting">Good Evening</p>
+                <h1 class="text-sm font-bold">Welcome back, Love ❤️</h1>
+            </div>
+        </div>
+        <button class="w-10 h-10 rounded-full bg-surface flex items-center justify-center text-white/80 hover:text-white hover:bg-highlight transition-colors">
+            <span class="material-symbols-rounded">notifications</span>
+        </button>
+    </header>
+
+    <div class="h-20"></div>
+
+    <main class="px-5 space-y-6">
+        
+        <section class="space-y-4">
+            <div class="flex items-center gap-2 text-primary">
+                <span class="material-symbols-rounded">favorite</span>
+                <h2 class="font-bold text-lg">Time We've Spent Together</h2>
+            </div>
+            
+            <div class="grid grid-cols-4 gap-3">
+                <div class="flex flex-col items-center gap-1">
+                    <div class="w-full aspect-square bg-surface border border-white/5 rounded-2xl flex items-center justify-center shadow-lg">
+                        <span id="days" class="text-2xl font-bold text-primary">0</span>
+                    </div>
+                    <span class="text-[10px] uppercase tracking-wider text-white/50">Days</span>
+                </div>
+                <div class="flex flex-col items-center gap-1">
+                    <div class="w-full aspect-square bg-surface border border-white/5 rounded-2xl flex items-center justify-center shadow-lg">
+                        <span id="hours" class="text-2xl font-bold">0</span>
+                    </div>
+                    <span class="text-[10px] uppercase tracking-wider text-white/50">Hours</span>
+                </div>
+                <div class="flex flex-col items-center gap-1">
+                    <div class="w-full aspect-square bg-surface border border-white/5 rounded-2xl flex items-center justify-center shadow-lg">
+                        <span id="minutes" class="text-2xl font-bold">0</span>
+                    </div>
+                    <span class="text-[10px] uppercase tracking-wider text-white/50">Mins</span>
+                </div>
+                <div class="flex flex-col items-center gap-1">
+                    <div class="w-full aspect-square bg-surface border border-white/5 rounded-2xl flex items-center justify-center shadow-lg">
+                        <span id="seconds" class="text-2xl font-bold">0</span>
+                    </div>
+                    <span class="text-[10px] uppercase tracking-wider text-white/50">Secs</span>
+                </div>
+            </div>
+        </section>
+
+        <hr class="border-white/5">
+
+        <section class="space-y-4">
+            
+            <a href="timeline.html" class="block group relative overflow-hidden rounded-2xl bg-surface h-48 transition-transform active:scale-95">
+                <div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110" style="background-image: url('assets/images/bg-main.jpg');"></div>
+                <div class="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent"></div>
+                
+                <div class="relative z-10 h-full flex flex-col justify-end p-5">
+                    <div class="flex items-center gap-2 mb-1">
+                        <span class="bg-primary/20 text-primary p-1 rounded-full"><span class="material-symbols-rounded text-sm">history</span></span>
+                        <span class="text-xs font-bold text-primary uppercase">Timeline</span>
+                    </div>
+                    <h3 class="text-xl font-bold leading-tight">Our Story So Far</h3>
+                    <p class="text-sm text-white/70 line-clamp-1">From the first hello to today.</p>
+                </div>
+            </a>
+
+            <div class="grid grid-cols-2 gap-4">
+                <a href="letters.html" class="group bg-surface hover:bg-highlight border border-white/5 rounded-2xl p-4 transition-colors">
+                    <div class="w-10 h-10 rounded-full bg-orange-500/20 text-orange-500 flex items-center justify-center mb-3">
+                        <span class="material-symbols-rounded">mail</span>
+                    </div>
+                    <h3 class="font-bold">Letters</h3>
+                    <p class="text-xs text-white/50 mt-1">Open when...</p>
+                </a>
+                
+                <a href="vouchers.html" class="group bg-surface hover:bg-highlight border border-white/5 rounded-2xl p-4 transition-colors">
+                    <div class="w-10 h-10 rounded-full bg-purple-500/20 text-purple-500 flex items-center justify-center mb-3">
+                        <span class="material-symbols-rounded">redeem</span>
+                    </div>
+                    <h3 class="font-bold">Vouchers</h3>
+                    <p class="text-xs text-white/50 mt-1">Special treats</p>
+                </a>
+            </div>
+
+        </section>
+    </main>
+
+    <div class="fixed bottom-24 right-5 z-40">
+        <button id="music-btn" class="flex items-center gap-2 bg-surface/90 backdrop-blur border border-white/10 pr-4 rounded-full shadow-2xl transition-transform active:scale-95">
+            <div id="music-icon-wrapper" class="w-10 h-10 rounded-full bg-gradient-to-tr from-primary to-purple-600 flex items-center justify-center animate-[spin_3s_linear_infinite]" style="animation-play-state: paused;">
+                <span class="material-symbols-rounded text-white text-lg">music_note</span>
+            </div>
+            <div class="flex flex-col text-left py-1">
+                <span class="text-[10px] text-primary font-bold uppercase tracking-wider">Tap to play</span>
+                <span class="text-xs font-medium max-w-[80px] truncate">Our Song</span>
+            </div>
+        </button>
+    </div>
+
+    <audio id="bg-music" loop>
+        <source src="assets/audio/our-song.mp3" type="audio/mpeg">
+    </audio>
+
+    <nav class="fixed bottom-0 w-full bg-surface/90 backdrop-blur-lg border-t border-white/5 pb-safe z-50">
+    <div class="flex justify-around items-center h-16">
+        <a href="home.html" class="flex flex-col items-center gap-1 text-primary">
+            <span class="material-symbols-rounded">home</span>
+            <span class="text-[10px] font-medium">Home</span>
+        </a>
+        <a href="gallery.html" class="flex flex-col items-center gap-1 text-white/40 hover:text-white transition-colors">
+            <span class="material-symbols-rounded">photo_library</span>
+            <span class="text-[10px] font-medium">Gallery</span>
+        </a>
+        <a href="profile.html" class="flex flex-col items-center gap-1 text-white/40 hover:text-white transition-colors">
+            <span class="material-symbols-rounded">person</span>
+            <span class="text-[10px] font-medium">Profile</span>
+        </a>
+    </div>
+</nav>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

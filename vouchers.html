@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#221016">
+    <title>Vouchers</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,1,0" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: { primary: '#ee2b6c', background: '#221016', surface: '#331922' },
+                    fontFamily: { sans: ['Plus Jakarta Sans', 'sans-serif'] },
+                    animation: { 'bounce-slow': 'bounce 3s infinite' }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-white font-sans h-screen flex flex-col items-center justify-center selection:bg-primary selection:text-white relative overflow-hidden">
+
+    <a href="home.html" class="absolute top-6 left-6 w-10 h-10 rounded-full bg-surface border border-white/5 flex items-center justify-center text-white/80 hover:text-white z-20">
+        <span class="material-symbols-rounded">arrow_back</span>
+    </a>
+
+    <div class="absolute top-[-10%] right-[-10%] w-64 h-64 bg-primary/20 rounded-full blur-[80px]"></div>
+    <div class="absolute bottom-[-10%] left-[-10%] w-64 h-64 bg-purple-500/20 rounded-full blur-[80px]"></div>
+
+    <div class="z-10 text-center space-y-6 px-6">
+        <div class="relative inline-block">
+            <div class="absolute inset-0 bg-primary/30 blur-xl rounded-full animate-pulse"></div>
+            <span class="material-symbols-rounded text-[80px] text-primary animate-bounce-slow relative z-10">
+                redeem
+            </span>
+        </div>
+
+        <div class="space-y-2">
+            <h1 class="text-3xl font-bold tracking-tight">Coming Soon <span class="text-primary">&lt;3</span></h1>
+            <p class="text-white/60 text-sm max-w-[250px] mx-auto leading-relaxed">
+                Fitur bagi-bagi hadiah spesialnya lagi disiapin. Tunggu tanggal mainnya ya sayang!
+            </p>
+        </div>
+
+        <div class="w-full max-w-[200px] h-1.5 bg-surface rounded-full mx-auto overflow-hidden">
+            <div class="h-full bg-gradient-to-r from-primary to-purple-500 w-[70%] rounded-full animate-[pulse_2s_infinite]"></div>
+        </div>
+    </div>
+
+</body>
+</html>
